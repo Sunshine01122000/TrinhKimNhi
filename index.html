@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kiểm tra mật khẩu</title>
+</head>
+<body>
+    <h2>Kiểm tra mật khẩu</h2>
+    <button onclick="nhapMatKhau()">Nhập mật khẩu</button>
+
+    <p id="ketQua"></p>
+
+    <script>
+        function kiemTraMatKhau(password) {
+            let loi = [];
+
+            if (password.length < 8) {
+                loi.push("Ít nhất 8 ký tự");
+            }
+            if (!/[A-Z]/.test(password)) {
+                loi.push("Phải có chữ hoa (A-Z)");
+            }
+            if (!/[a-z]/.test(password)) {
+                loi.push("Phải có chữ thường (a-z)");
+            }
+            if (!/[0-9]/.test(password)) {
+                loi.push("Phải có chữ số (0-9)");
+            }
+            if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+                loi.push("Phải có ký tự đặc biệt");
+            }
+
+            return loi;
+        }
+
+        function danhGiaDoManh(password) {
+            if (password.length >= 12) {
+                return "Mạnh";
+            } else if (password.length >= 8) {
+                return "Trung bình";
+            } else {
+                return "Yếu";
+            }
+        }
+
+        function nhapMatKhau() {
+            let password;
+
+            while (true) {
+                password = prompt("Nhập mật khẩu:");
+
+                if (password === null) {
+                    document.getElementById("ketQua").innerText = "Bạn đã hủy nhập.";
+                    return;
+                }
+
+                let loi = kiemTraMatKhau(password);
+
+                if (loi.length > 0) {
+                    alert("Mật khẩu không hợp lệ:\n- " + loi.join("\n- "));
+                } else {
+                    let doManh = danhGiaDoManh(password);
+                    document.getElementById("ketQua").innerText =
+                        "Mật khẩu hợp lệ! Độ mạnh: " + doManh;
+                    break;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
